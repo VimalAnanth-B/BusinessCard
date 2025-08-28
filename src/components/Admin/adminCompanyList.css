@@ -1,0 +1,332 @@
+.employee-container {
+    
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Zen Dots', sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #B3BCF1;
+  padding: 10px 20px;
+  height: 66px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: #1E1E1E;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 66px;
+  width: 70px;
+  background: #B3BCF1;
+  height: 100%;
+  padding-top: 20px;
+}
+
+.sidebar-icon {
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+.sidebar-icon img {
+  width: 35px;
+  opacity: 0.8;
+}
+
+.employee-list {
+  margin-left: 100px;
+  margin-top: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.employee-card {
+  display: flex;
+  align-items: center;
+  background: rgba(179, 188, 241, 0.7);
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+}
+
+.emp-index {
+  font-size: 20px;
+  margin-right: 20px;
+  font-weight: bold;
+}
+
+.emp-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin-right: 20px;
+}
+
+.emp-info h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.emp-info p {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.emp-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-view {
+  background: rgba(79, 219, 79, 0.85);
+  border: 1px solid #000;
+  margin-top: 50px;
+  padding: 8px 15px;
+  height: fit-content;
+  width: fit-content;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.btn-edit {
+  background: rgba(58, 107, 200, 0.85);
+  border: 1px solid #000;
+  margin-top: 50px;
+  padding: 8px 15px;
+  height: fit-content;
+  width: fit-content;
+  border-radius: 25px;
+  cursor: pointer;
+  color: white;
+}
+
+.btn-delete {
+   background: rgba(127, 7, 20, 0.85);
+  border: 1px solid #000;
+  margin-top: 50px;
+  padding: 8px 15px;
+  height: fit-content;
+  width: fit-content;
+  border-radius: 25px;
+  cursor: pointer;
+  color: white;
+}
+
+
+/* ===== Modal Overlay ===== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dim background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999; /* above everything */
+}
+
+/* ===== Modal Box ===== */
+.modal-content-view {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content-view h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  text-align: center;
+  color: #333;
+}
+
+.modal-content-view p {
+  margin: 18px 0;
+  text-align: center;
+  font-size: 16px;
+  color: #444;
+}
+
+/* ===== Input Fields (Edit Modal) ===== */
+.modal-content-view input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+
+.modal-content-view input:focus {
+  border: 1px solid #007bff;
+  outline: none;
+}
+
+
+/**/
+.modal-content-edit {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content-edit h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+  text-align: center;
+  color: #333;
+}
+
+.modal-content-edit p {
+  margin: 18px 0;
+  text-align: center;
+  font-size: 16px;
+  color: #444;
+}
+
+/* ===== Input Fields (Edit Modal) ===== */
+.modal-content-edit input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+
+.modal-content-edit input:focus {
+  border: 1px solid #007bff;
+  outline: none;
+}
+
+
+/* ===== Buttons ===== */
+.modal-content-edit button {
+  padding: 10px 16px;
+  margin: 8px 6px 0 0;
+ 
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000;
+  font-size: 14px;
+  transition: background 0.2s ease-in-out;
+}
+.modal-content-view button {
+  padding: 10px 16px;
+  margin: 8px 6px 0 0;
+ margin-left: 160px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000;
+  font-size: 14px;
+  transition: background 0.2s ease-in-out;
+}
+
+
+.modal-content-view  button:first-of-type {
+  background: #007bff;
+  color: white;
+}
+
+.modal-content-view button:first-of-type:hover {
+  background: #0056b3;
+    color: #000;
+}
+
+.modal-content-view  button:last-of-type {
+  background: #ccc;
+  color: #333;
+}
+
+.modal-content-view  button:last-of-type:hover {
+  background: #999;
+}
+
+
+
+
+.modal-content-edit  button:first-of-type {
+  background: #007bff;
+  color: white;
+}
+
+.modal-content-edit  button:first-of-type:hover {
+  background: #0056b3;
+    color: #000;
+}
+
+.modal-content-edit  button:last-of-type {
+  background: #ccc;
+  color: #333;
+}
+
+.modal-content-edit  button:last-of-type:hover {
+  background: #999;
+}
+
+/* ===== Animation ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.company-logo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.company-logo img {
+  width: 200px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 5px;
+}

@@ -1,0 +1,276 @@
+body {
+  margin: 0;
+  font-family: "Zen Dots", sans-serif;
+  background: #f5f6fa;
+}
+
+/* Company Bar */
+.company-bar {
+  position: fixed;
+  top: 104px;      /* same as Figma */
+  left: 180px;     /* leaves space for sidebar */
+  width: calc(100% - 250px);
+  height: 40px;
+  background: #B3BCF1;
+  border-radius: 30px 30px 0 0;
+  margin-left: '50px';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;  /* space between buttons */
+  z-index: 999;
+}
+
+.company {
+  font-family: "Zen Dots", sans-serif;
+  font-size: 20px;
+  color: rgba(12, 12, 12, 0.8);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 5px 15px;
+}
+
+.company:hover {
+    color: white;
+  opacity: 0.7;
+}
+
+.divider {
+  width: 2px;
+  height: 24px;
+  background: rgba(12, 12, 12, 0.8);
+  transform: rotate(15deg); /* matches your diagonal figma line */
+}
+
+
+/* Container Layout */
+.admin-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Mini Sidebar (always visible) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 100vh;
+  background: #b3bcf1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  gap: 20px;
+  z-index: 900; /* stays below drawer */
+}
+
+.sidebar-icon img {
+  width: 40px;
+  height: 40px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+.sidebar-icon img:hover {
+  opacity: 0.5;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  justify-content: 20px;
+  font-family: 'Zen Dots', sans-serif;
+  font-size: 20px;
+  color: rgba(12, 12, 12, 0.8);
+  cursor: pointer;
+}
+
+.sidebar-item :hover{
+    opacity: 0.9;
+    color: white;
+}
+.sidebar-item img {
+  width: 32px;
+  height: 32px;
+}
+.sidebar-item img:hover {
+  opacity: 0.2;
+   color: white;
+}
+/* Drawer Sidebar (opens/closes) */
+.sidebar-drawer {
+  position: fixed;
+  top: 0;
+  left: 0; /* hidden initially */
+  width: 280px; /* smaller so it doesn’t overlap too much */
+  height: 100%;
+  background: #B3BCF1;
+  box-shadow: 3px 0 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  padding: 20px;
+  z-index: 1001; /* above mini sidebar */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-drawer.open {
+    transform: translateX(0); /* slides in next to mini sidebar */
+}
+
+.close-btn {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 66px;
+  background: #b3bcf1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+   z-index: 1000;
+}
+
+.menu-icon {
+  size: 5px;
+  color:black;
+  cursor: pointer;
+ 
+}
+.menu-icon:hover {
+  opacity: 0.5;
+}
+.navbar-company {
+  font-size: 20px;
+  margin: 0 40px;
+  color: rgba(12, 12, 12, 0.8);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notif-icon {
+  position: relative;
+}
+
+.notif-icon img {
+  width: 40px;
+  height: 40px;
+}
+.notif-icon img:hover {
+  opacity: 0.5;
+}
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: white;
+
+  border-radius: 50%;
+  font-size: 12px;
+  padding: 3px 6px;
+}
+
+.profile-pic {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* Profile Section */
+.profile-section {
+  flex: 1;
+  margin-left: 80px;
+  margin-top: 80px;
+  padding: 20px;
+  height: fit-content;
+}
+
+.profile-header {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.main-avatar {
+  width: 400px;
+  height: 400px;
+  margin-top: 20px;
+  border-radius: 50%;
+}
+
+.profile-info {
+  
+   margin-top: 60px;
+  
+
+}
+.profile-image{
+  margin-top: -60px;
+}
+
+.profile-info h2 {
+  width: fit-content;
+  font-size: 50px;
+  margin-left:50px;
+   margin-top: 20px;
+  margin-bottom: 30px;
+  color:0c0c0c;
+  opacity: 0.8;
+}
+
+.profile-info p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  
+ margin-left:55px;
+  color: rgba(12, 12, 12, 0.8);
+}
+
+/* Achievements */
+.achievements {
+  margin-top: 40px;
+  margin-bottom: 50px;
+  color: 0c0c0c;
+  opacity: 0.8;
+}
+
+.achievements h3 {
+  font-size: 24px;
+  color: 0c0c0c;
+  
+}
+
+.footer {
+  margin-top: 50px;
+  font-size: 20px;
+}
+
+.profile-dropdown:hover{
+    color:rgb(10, 115, 253);
+    opacity:0.7;
+}
+
+
+
+
+
+
+
